@@ -1,0 +1,10 @@
+name = "blackout-pages-cron" # must match the Worker's name in Cloudflare
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false # no public URL; only the cron trigger runs it
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
