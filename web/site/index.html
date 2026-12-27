@@ -23,9 +23,8 @@
   --tertiary-container: #CCEBC4; --on-tertiary-container: #072109;
   --error-container: #FFDAD6; --on-error-container: #410002;
   --surface: #FFF8F2; --on-surface: #1F1B13;
-  --surface-container: #F6ECDF; --surface-container-high: #F0E6D9;
-  --surface-variant: #EDE1CF; --on-surface-variant: #4D4639;
-  --outline: #7F7667;
+  --surface-container: #F6ECDF;
+  --on-surface-variant: #4D4639;
   --spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 @media (prefers-color-scheme: dark) {
@@ -39,9 +38,8 @@
     --tertiary-container: #334D31; --on-tertiary-container: #CCEBC4;
     --error-container: #93000A; --on-error-container: #FFDAD6;
     --surface: #17130B; --on-surface: #EBE1D4;
-    --surface-container: #241F17; --surface-container-high: #2F2921;
-    --surface-variant: #4D4639; --on-surface-variant: #D0C5B4;
-    --outline: #998F80;
+    --surface-container: #241F17;
+    --on-surface-variant: #D0C5B4;
   }
 }
 * { box-sizing: border-box; }
@@ -49,146 +47,78 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--surface); color: var(--on-surface);
   font-family: "Roboto Flex", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 16px; line-height: 1.4;
+  font-size: 14px; line-height: 20px; letter-spacing: .25px;
 }
-main { max-width: 680px; margin: 0 auto; padding: 24px 20px 32px; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "queue" "days" "actions"; }
-.a-status { grid-area: status; } .a-queue { grid-area: queue; } .a-days { grid-area: days; } .a-actions { grid-area: actions; }
-.days-title { display: none; }
-h1 { font-size: clamp(32px, 8vw, 40px); line-height: 1.1; font-weight: 900; margin: 0; letter-spacing: -.01em; }
-.subtitle { color: var(--on-surface-variant); margin: 4px 0 20px; font-size: 16px; }
-h2 { font-size: 22px; font-weight: 700; margin: 28px 0 12px; }
-a { color: var(--primary); }
+/* One column in every width, as the app's ConfigScreen; sizes are its dp and Material type scale. */
+main { max-width: 600px; margin: 0 auto; padding: 16px 20px; }
+h1 { font-size: 36px; line-height: 44px; font-weight: 900; margin: 0; letter-spacing: 0; }
+.subtitle { color: var(--on-surface-variant); margin: 0 0 20px; font-size: 16px; line-height: 24px; letter-spacing: .5px; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 24px 0 12px; letter-spacing: 0; }
 
-/* Status hero: as the app's StatusPreview. */
+/* StatusPreview */
 .status {
   display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 32px;
-  background: var(--c); color: var(--on-c); transition: background .4s, color .4s;
+  background: var(--c); color: var(--on-c);
 }
 .status[data-kind="on"] { --c: var(--primary-container); --on-c: var(--on-primary-container); --b: var(--primary); --on-b: var(--on-primary); }
 .status[data-kind="off"] { --c: var(--tertiary-container); --on-c: var(--on-tertiary-container); --b: var(--tertiary); --on-b: var(--on-tertiary); }
 .status[data-kind="other"] { --c: var(--secondary-container); --on-c: var(--on-secondary-container); --b: var(--secondary); --on-b: var(--on-secondary); }
 .badge { position: relative; flex: none; width: 72px; height: 72px; display: grid; place-items: center; }
-.badge .shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--b); transition: fill .4s; }
+.badge .shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--b); }
 .badge .icon { position: relative; width: 36px; height: 36px; fill: var(--on-b); }
-.status.busy .shape { animation: spin 1.6s linear infinite; }
+.badge .loader { display: none; position: relative; width: 38px; height: 38px; fill: var(--on-b); animation: spin 1.6s linear infinite; }
+.status.busy .icon { display: none; }
+.status.busy .loader { display: block; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.status-title { font-size: 24px; font-weight: 700; line-height: 1.2; }
-.status-detail { font-size: 16px; font-weight: 500; }
-.status-queue { font-size: 14px; font-weight: 500; opacity: .75; }
-.time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.status-title { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: 0; }
+.status-detail { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; overflow-wrap: anywhere; }
+.status-queue { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; opacity: .75; }
+.stale { margin: 12px 0 0; padding: 8px 16px; border-radius: 16px; background: var(--error-container); color: var(--on-error-container); }
 
-.meta { display: flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 40px; }
-.meta .updated { flex: 1; color: var(--on-surface-variant); font-size: 14px; }
-.meta .updated.stale { color: var(--on-error-container); background: var(--error-container); padding: 6px 12px; border-radius: 12px; }
-.icon-btn {
-  flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--secondary-container); display: grid; place-items: center;
-  transition: border-radius .3s var(--spring), transform .15s;
-}
-.icon-btn svg { width: 22px; height: 22px; fill: var(--on-secondary-container); }
-.icon-btn:hover { border-radius: 12px; }
-.icon-btn:active { transform: scale(.92); }
-.icon-btn.busy svg { animation: spin 1s linear infinite; }
-
-/* Queue picker: 6 connected pairs (N.1 | N.2), as the app's ToggleButtons. */
-.queues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
-@media (min-width: 560px) { .queues { grid-template-columns: repeat(3, 1fr); } }
+/* AreaPicker and QueuePicker: connected toggle buttons; Uman's N.2 queues are single ones. */
+.queues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.queues[data-area="uman"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pair { display: flex; gap: 2px; }
 .pair button {
-  flex: 1; min-height: 52px; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 700;
-  background: var(--surface-container-high); color: var(--on-surface-variant);
-  transition: border-radius .35s var(--spring), background .2s, color .2s, transform .15s;
+  flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 8px; border: 0; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .15px;
+  background: var(--surface-container); color: var(--on-surface-variant);
+  transition: border-radius .35s var(--spring), background .2s, color .2s;
 }
-.pair button:first-child { border-radius: 999px 8px 8px 999px; }
-.pair button:last-child { border-radius: 8px 999px 999px 8px; }
-.pair button:hover { background: var(--surface-variant); }
-.pair button:active { transform: scale(.96); }
-.pair button[aria-pressed="true"] { border-radius: 999px; background: var(--primary); color: var(--on-primary); }
-.pair button:only-child { border-radius: 999px; }
-.areas { margin-bottom: 8px; }
-.areas button { font-size: 15px; }
-.area-hint { margin: 0 0 20px; color: var(--on-surface-variant); font-size: 14px; }
+.pair button:first-child { border-radius: 26px 8px 8px 26px; }
+.pair button:last-child { border-radius: 8px 26px 26px 8px; }
+.pair button:only-child { border-radius: 26px; }
+.pair button[aria-pressed="true"] { border-radius: 26px; background: var(--primary); color: var(--on-primary); }
+.pair button:only-child[aria-pressed="true"] { border-radius: 12px; }
+.pair button:first-child:active { border-radius: 26px 4px 4px 26px; }
+.pair button:last-child:active { border-radius: 4px 26px 26px 4px; }
+.pair button:only-child:active { border-radius: 8px; }
+.areas button { font-size: 14px; letter-spacing: .1px; white-space: nowrap; }
+.area-hint { margin: 8px 0 0; color: var(--on-surface-variant); }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
-/* Days: label, the widget's half-hour bar, and outage chips. */
-.day { margin-top: 22px; }
-.day-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-.day-head strong { font-size: 16px; }
-.day-head span { color: var(--on-surface-variant); font-size: 14px; }
-.bar { display: grid; grid-template-columns: repeat(24, 1fr); height: 28px; gap: 2px; }
-.hour { display: flex; margin: 6px 0; border-radius: 4px; overflow: hidden; }
-.hour.now { margin: 0; border-radius: 7px; }
-.hour i { flex: 1; }
-.s-on { background: var(--secondary-container); }
-.s-past-on { background: var(--surface-variant); }
-.s-off { background: var(--tertiary); }
-.s-past-off { background: var(--tertiary-container); }
-.now .s-now-on, .now .s-on, .now .s-past-on { background: var(--primary); }
-.now .s-now-off, .now .s-off, .now .s-past-off { background: var(--tertiary); }
-.hours { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 3px; font-size: 11px; color: var(--on-surface-variant); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.chip { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; background: var(--tertiary-container); color: var(--on-tertiary-container); }
+/* DayRanges */
+.days { display: grid; gap: 10px; margin-top: 20px; }
+.day-label { color: var(--on-surface-variant); font-weight: 500; letter-spacing: .1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 6px 14px; border-radius: 999px; font-weight: 700; letter-spacing: .1px; background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .chip.none { background: var(--secondary-container); color: var(--on-secondary-container); }
-.empty { color: var(--on-surface-variant); font-size: 15px; }
 
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 13px; color: var(--on-surface-variant); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
-
-/* Actions: medium filled + tonal buttons, then text links. */
-.actions { display: grid; gap: 10px; margin-top: 32px; }
+/* Medium button, then text buttons. */
 .btn {
-  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px;
-  border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none;
-  transition: border-radius .35s var(--spring), transform .15s, filter .2s;
+  display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 28px; padding: 0 24px;
+  border-radius: 28px; font-weight: 500; font-size: 16px; letter-spacing: .15px; text-decoration: none;
+  background: var(--primary); color: var(--on-primary); transition: border-radius .35s var(--spring);
 }
-.btn:hover { border-radius: 16px; }
-.btn:active { transform: scale(.98); }
-.btn svg { width: 22px; height: 22px; fill: currentColor; }
-.btn-filled { background: var(--primary); color: var(--on-primary); }
-.btn-tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
-.links { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 12px; }
-.links a { padding: 10px 12px; font-weight: 600; text-decoration: none; border-radius: 999px; }
-.links a:hover { background: var(--surface-container); }
-footer { margin-top: 28px; color: var(--on-surface-variant); font-size: 13px; text-align: center; }
-
-/* Tablet: roomier single column. */
-@media (min-width: 720px) {
-  main { padding: 40px 32px 40px; }
-  .bar { height: 32px; }
-  .hour { margin: 7px 0; }
+.btn:active { border-radius: 12px; }
+.links { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+.links a {
+  display: flex; align-items: center; min-height: 40px; margin: 4px 0; padding: 0 12px; border-radius: 20px;
+  color: var(--primary); font-weight: 500; letter-spacing: .1px; text-align: center; text-decoration: none;
 }
-/* Desktop: controls on the left, today and tomorrow on the right. */
-@media (min-width: 960px) {
-  main { max-width: 1180px; padding: 48px 40px; }
-  h1 { font-size: 48px; }
-  .subtitle { font-size: 18px; margin-bottom: 32px; }
-  .layout {
-    grid-template-columns: minmax(360px, 420px) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas: "status days" "queue days" "actions days";
-    column-gap: 40px;
-  }
-  .a-status, .a-queue, .a-actions { grid-column: 1; }
-  .a-queue h2 { margin-top: 32px; }
-  .queues { grid-template-columns: repeat(2, 1fr); }
-  .a-actions .actions { margin-top: 28px; }
-  .a-days { align-self: start; }
-  .days-title { display: block; margin-top: 0; }
-  .day { margin-top: 16px; padding: 24px; border-radius: 28px; background: var(--surface-container); }
-  .day:first-child { margin-top: 0; }
-  .day-head strong { font-size: 20px; }
-  .day-head span { font-size: 16px; }
-  .bar { height: 44px; gap: 3px; }
-  .hour { margin: 10px 0; border-radius: 6px; }
-  .hour.now { border-radius: 10px; }
-  .hours { font-size: 13px; margin-top: 6px; }
-  .chips { margin-top: 16px; gap: 8px; }
-  .chip { font-size: 15px; padding: 8px 16px; }
-  .legend { margin-top: 18px; font-size: 14px; }
-  footer { margin-top: 48px; }
-}
+.links a:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+footer { margin-top: 16px; color: var(--on-surface-variant); font-size: 12px; line-height: 16px; text-align: center; }
+footer a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -198,12 +128,11 @@ footer { margin-top: 28px; color: var(--on-surface-variant); font-size: 13px; te
   <h1>Cherkasy Region Blackout</h1>
   <p class="subtitle">Погодинні відключення, Черкасиобленерго</p>
 
-  <div class="layout">
-  <div class="a-status">
   <section class="status" id="status" data-kind="other" aria-live="polite">
     <div class="badge" aria-hidden="true">
       <svg class="shape" viewBox="0 0 48 48"><path id="shape" d="M46.00,24.00 L45.99,24.38 L45.95,24.77 L45.89,25.15 L45.80,25.52 L45.70,25.90 L45.57,26.27 L45.42,26.63 L45.26,26.99 L45.08,27.34 L44.89,27.68 L44.70,28.02 L44.50,28.36 L44.29,28.68 L44.08,29.01 L43.88,29.33 L43.68,29.64 L43.48,29.96 L43.29,30.27 L43.11,30.58 L42.95,30.90 L42.79,31.21 L42.64,31.53 L42.51,31.86 L42.39,32.19 L42.27,32.52 L42.17,32.86 L42.08,33.21 L41.99,33.56 L41.90,33.92 L41.82,34.29 L41.74,34.66 L41.66,35.03 L41.57,35.41 L41.48,35.79 L41.38,36.17 L41.27,36.55 L41.15,36.92 L41.01,37.29 L40.85,37.65 L40.68,38.00 L40.49,38.34 L40.29,38.67 L40.06,38.98 L39.82,39.28 L39.56,39.56 L39.28,39.82 L38.98,40.06 L38.67,40.29 L38.34,40.49 L38.00,40.68 L37.65,40.85 L37.29,41.01 L36.92,41.15 L36.55,41.27 L36.17,41.38 L35.79,41.48 L35.41,41.57 L35.03,41.66 L34.66,41.74 L34.29,41.82 L33.92,41.90 L33.56,41.99 L33.21,42.08 L32.86,42.17 L32.52,42.27 L32.19,42.39 L31.86,42.51 L31.53,42.64 L31.21,42.79 L30.90,42.95 L30.58,43.11 L30.27,43.29 L29.96,43.48 L29.64,43.68 L29.33,43.88 L29.01,44.08 L28.68,44.29 L28.36,44.50 L28.02,44.70 L27.68,44.89 L27.34,45.08 L26.99,45.26 L26.63,45.42 L26.27,45.57 L25.90,45.70 L25.52,45.80 L25.15,45.89 L24.77,45.95 L24.38,45.99 L24.00,46.00 L23.62,45.99 L23.23,45.95 L22.85,45.89 L22.48,45.80 L22.10,45.70 L21.73,45.57 L21.37,45.42 L21.01,45.26 L20.66,45.08 L20.32,44.89 L19.98,44.70 L19.64,44.50 L19.32,44.29 L18.99,44.08 L18.67,43.88 L18.36,43.68 L18.04,43.48 L17.73,43.29 L17.42,43.11 L17.10,42.95 L16.79,42.79 L16.47,42.64 L16.14,42.51 L15.81,42.39 L15.48,42.27 L15.14,42.17 L14.79,42.08 L14.44,41.99 L14.08,41.90 L13.71,41.82 L13.34,41.74 L12.97,41.66 L12.59,41.57 L12.21,41.48 L11.83,41.38 L11.45,41.27 L11.08,41.15 L10.71,41.01 L10.35,40.85 L10.00,40.68 L9.66,40.49 L9.33,40.29 L9.02,40.06 L8.72,39.82 L8.44,39.56 L8.18,39.28 L7.94,38.98 L7.71,38.67 L7.51,38.34 L7.32,38.00 L7.15,37.65 L6.99,37.29 L6.85,36.92 L6.73,36.55 L6.62,36.17 L6.52,35.79 L6.43,35.41 L6.34,35.03 L6.26,34.66 L6.18,34.29 L6.10,33.92 L6.01,33.56 L5.92,33.21 L5.83,32.86 L5.73,32.52 L5.61,32.19 L5.49,31.86 L5.36,31.53 L5.21,31.21 L5.05,30.90 L4.89,30.58 L4.71,30.27 L4.52,29.96 L4.32,29.64 L4.12,29.33 L3.92,29.01 L3.71,28.68 L3.50,28.36 L3.30,28.02 L3.11,27.68 L2.92,27.34 L2.74,26.99 L2.58,26.63 L2.43,26.27 L2.30,25.90 L2.20,25.52 L2.11,25.15 L2.05,24.77 L2.01,24.38 L2.00,24.00 L2.01,23.62 L2.05,23.23 L2.11,22.85 L2.20,22.48 L2.30,22.10 L2.43,21.73 L2.58,21.37 L2.74,21.01 L2.92,20.66 L3.11,20.32 L3.30,19.98 L3.50,19.64 L3.71,19.32 L3.92,18.99 L4.12,18.67 L4.32,18.36 L4.52,18.04 L4.71,17.73 L4.89,17.42 L5.05,17.10 L5.21,16.79 L5.36,16.47 L5.49,16.14 L5.61,15.81 L5.73,15.48 L5.83,15.14 L5.92,14.79 L6.01,14.44 L6.10,14.08 L6.18,13.71 L6.26,13.34 L6.34,12.97 L6.43,12.59 L6.52,12.21 L6.62,11.83 L6.73,11.45 L6.85,11.08 L6.99,10.71 L7.15,10.35 L7.32,10.00 L7.51,9.66 L7.71,9.33 L7.94,9.02 L8.18,8.72 L8.44,8.44 L8.72,8.18 L9.02,7.94 L9.33,7.71 L9.66,7.51 L10.00,7.32 L10.35,7.15 L10.71,6.99 L11.08,6.85 L11.45,6.73 L11.83,6.62 L12.21,6.52 L12.59,6.43 L12.97,6.34 L13.34,6.26 L13.71,6.18 L14.08,6.10 L14.44,6.01 L14.79,5.92 L15.14,5.83 L15.48,5.73 L15.81,5.61 L16.14,5.49 L16.47,5.36 L16.79,5.21 L17.10,5.05 L17.42,4.89 L17.73,4.71 L18.04,4.52 L18.36,4.32 L18.67,4.12 L18.99,3.92 L19.32,3.71 L19.64,3.50 L19.98,3.30 L20.32,3.11 L20.66,2.92 L21.01,2.74 L21.37,2.58 L21.73,2.43 L22.10,2.30 L22.48,2.20 L22.85,2.11 L23.23,2.05 L23.62,2.01 L24.00,2.00 L24.38,2.01 L24.77,2.05 L25.15,2.11 L25.52,2.20 L25.90,2.30 L26.27,2.43 L26.63,2.58 L26.99,2.74 L27.34,2.92 L27.68,3.11 L28.02,3.30 L28.36,3.50 L28.68,3.71 L29.01,3.92 L29.33,4.12 L29.64,4.32 L29.96,4.52 L30.27,4.71 L30.58,4.89 L30.90,5.05 L31.21,5.21 L31.53,5.36 L31.86,5.49 L32.19,5.61 L32.52,5.73 L32.86,5.83 L33.21,5.92 L33.56,6.01 L33.92,6.10 L34.29,6.18 L34.66,6.26 L35.03,6.34 L35.41,6.43 L35.79,6.52 L36.17,6.62 L36.55,6.73 L36.92,6.85 L37.29,6.99 L37.65,7.15 L38.00,7.32 L38.34,7.51 L38.67,7.71 L38.98,7.94 L39.28,8.18 L39.56,8.44 L39.82,8.72 L40.06,9.02 L40.29,9.33 L40.49,9.66 L40.68,10.00 L40.85,10.35 L41.01,10.71 L41.15,11.08 L41.27,11.45 L41.38,11.83 L41.48,12.21 L41.57,12.59 L41.66,12.97 L41.74,13.34 L41.82,13.71 L41.90,14.08 L41.99,14.44 L42.08,14.79 L42.17,15.14 L42.27,15.48 L42.39,15.81 L42.51,16.14 L42.64,16.47 L42.79,16.79 L42.95,17.10 L43.11,17.42 L43.29,17.73 L43.48,18.04 L43.68,18.36 L43.88,18.67 L44.08,18.99 L44.29,19.32 L44.50,19.64 L44.70,19.98 L44.89,20.32 L45.08,20.66 L45.26,21.01 L45.42,21.37 L45.57,21.73 L45.70,22.10 L45.80,22.48 L45.89,22.85 L45.95,23.23 L45.99,23.62Z"/></svg>
       <svg class="icon" id="icon" viewBox="0 0 24 24"><path d="M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM12,20c-4.42,0 -8,-3.58 -8,-8s3.58,-8 8,-8 8,3.58 8,8 -3.58,8 -8,8zM12.5,7H11v6l5.25,3.15 0.75,-1.23 -4.5,-2.67z"/></svg>
+      <svg class="loader" viewBox="0 0 48 48"><path d="M46.00,24.00 L45.98,24.38 L45.92,24.77 L45.81,25.14 L45.67,25.52 L45.50,25.88 L45.29,26.24 L45.06,26.59 L44.80,26.92 L44.53,27.25 L44.25,27.57 L43.96,27.88 L43.68,28.18 L43.40,28.48 L43.13,28.77 L42.88,29.06 L42.64,29.35 L42.44,29.64 L42.25,29.93 L42.10,30.23 L41.97,30.54 L41.87,30.86 L41.79,31.19 L41.75,31.53 L41.72,31.89 L41.71,32.26 L41.72,32.64 L41.74,33.04 L41.76,33.44 L41.79,33.86 L41.81,34.28 L41.82,34.71 L41.81,35.13 L41.79,35.55 L41.75,35.97 L41.68,36.38 L41.58,36.77 L41.44,37.15 L41.28,37.50 L41.08,37.83 L40.85,38.14 L40.59,38.42 L40.30,38.67 L39.98,38.90 L39.63,39.09 L39.26,39.26 L38.87,39.40 L38.47,39.52 L38.06,39.61 L37.64,39.69 L37.22,39.75 L36.80,39.80 L36.38,39.85 L35.98,39.90 L35.59,39.95 L35.21,40.01 L34.85,40.08 L34.50,40.17 L34.17,40.28 L33.86,40.41 L33.56,40.56 L33.28,40.74 L33.01,40.95 L32.75,41.18 L32.50,41.43 L32.26,41.71 L32.02,42.01 L31.78,42.32 L31.54,42.65 L31.29,42.98 L31.03,43.32 L30.77,43.65 L30.49,43.98 L30.20,44.29 L29.90,44.58 L29.58,44.84 L29.26,45.08 L28.91,45.28 L28.56,45.45 L28.19,45.58 L27.82,45.67 L27.44,45.71 L27.05,45.72 L26.66,45.68 L26.27,45.61 L25.88,45.50 L25.49,45.35 L25.11,45.19 L24.73,44.99 L24.36,44.78 L24.00,44.56 L23.65,44.33 L23.30,44.10 L22.96,43.88 L22.62,43.67 L22.30,43.47 L21.97,43.29 L21.65,43.13 L21.33,43.01 L21.01,42.90 L20.68,42.83 L20.35,42.79 L20.01,42.77 L19.66,42.78 L19.31,42.82 L18.94,42.88 L18.57,42.95 L18.18,43.04 L17.78,43.13 L17.38,43.23 L16.97,43.32 L16.55,43.41 L16.13,43.48 L15.71,43.53 L15.29,43.56 L14.88,43.56 L14.48,43.53 L14.08,43.46 L13.70,43.36 L13.34,43.23 L13.00,43.05 L12.68,42.84 L12.38,42.60 L12.10,42.32 L11.85,42.01 L11.62,41.68 L11.42,41.32 L11.23,40.94 L11.07,40.55 L10.92,40.15 L10.78,39.75 L10.66,39.35 L10.54,38.95 L10.42,38.56 L10.30,38.18 L10.18,37.82 L10.05,37.47 L9.90,37.15 L9.74,36.84 L9.56,36.56 L9.35,36.29 L9.13,36.04 L8.88,35.82 L8.60,35.60 L8.31,35.40 L7.99,35.21 L7.66,35.02 L7.30,34.84 L6.94,34.66 L6.57,34.47 L6.19,34.28 L5.82,34.08 L5.45,33.86 L5.10,33.63 L4.76,33.38 L4.44,33.12 L4.15,32.84 L3.89,32.53 L3.67,32.21 L3.48,31.88 L3.33,31.52 L3.22,31.16 L3.14,30.78 L3.11,30.39 L3.12,29.99 L3.16,29.58 L3.23,29.18 L3.33,28.77 L3.45,28.37 L3.60,27.97 L3.75,27.57 L3.91,27.18 L4.08,26.80 L4.24,26.43 L4.39,26.06 L4.53,25.70 L4.65,25.35 L4.75,25.01 L4.82,24.67 L4.86,24.33 L4.88,24.00 L4.86,23.67 L4.82,23.33 L4.75,22.99 L4.65,22.65 L4.53,22.30 L4.39,21.94 L4.24,21.57 L4.08,21.20 L3.91,20.82 L3.75,20.43 L3.60,20.03 L3.45,19.63 L3.33,19.23 L3.23,18.82 L3.16,18.42 L3.12,18.01 L3.11,17.61 L3.14,17.22 L3.22,16.84 L3.33,16.48 L3.48,16.12 L3.67,15.79 L3.89,15.47 L4.15,15.16 L4.44,14.88 L4.76,14.62 L5.10,14.37 L5.45,14.14 L5.82,13.92 L6.19,13.72 L6.57,13.53 L6.94,13.34 L7.30,13.16 L7.66,12.98 L7.99,12.79 L8.31,12.60 L8.60,12.40 L8.88,12.18 L9.13,11.96 L9.35,11.71 L9.56,11.44 L9.74,11.16 L9.90,10.85 L10.05,10.53 L10.18,10.18 L10.30,9.82 L10.42,9.44 L10.54,9.05 L10.66,8.65 L10.78,8.25 L10.92,7.85 L11.07,7.45 L11.23,7.06 L11.42,6.68 L11.62,6.32 L11.85,5.99 L12.10,5.68 L12.38,5.40 L12.68,5.16 L13.00,4.95 L13.34,4.77 L13.70,4.64 L14.08,4.54 L14.48,4.47 L14.88,4.44 L15.29,4.44 L15.71,4.47 L16.13,4.52 L16.55,4.59 L16.97,4.68 L17.38,4.77 L17.78,4.87 L18.18,4.96 L18.57,5.05 L18.94,5.12 L19.31,5.18 L19.66,5.22 L20.01,5.23 L20.35,5.21 L20.68,5.17 L21.01,5.10 L21.33,4.99 L21.65,4.87 L21.97,4.71 L22.30,4.53 L22.62,4.33 L22.96,4.12 L23.30,3.90 L23.65,3.67 L24.00,3.44 L24.36,3.22 L24.73,3.01 L25.11,2.81 L25.49,2.65 L25.88,2.50 L26.27,2.39 L26.66,2.32 L27.05,2.28 L27.44,2.29 L27.82,2.33 L28.19,2.42 L28.56,2.55 L28.91,2.72 L29.26,2.92 L29.58,3.16 L29.90,3.42 L30.20,3.71 L30.49,4.02 L30.77,4.35 L31.03,4.68 L31.29,5.02 L31.54,5.35 L31.78,5.68 L32.02,5.99 L32.26,6.29 L32.50,6.57 L32.75,6.82 L33.01,7.05 L33.28,7.26 L33.56,7.44 L33.86,7.59 L34.17,7.72 L34.50,7.83 L34.85,7.92 L35.21,7.99 L35.59,8.05 L35.98,8.10 L36.38,8.15 L36.80,8.20 L37.22,8.25 L37.64,8.31 L38.06,8.39 L38.47,8.48 L38.87,8.60 L39.26,8.74 L39.63,8.91 L39.98,9.10 L40.30,9.33 L40.59,9.58 L40.85,9.86 L41.08,10.17 L41.28,10.50 L41.44,10.85 L41.58,11.23 L41.68,11.62 L41.75,12.03 L41.79,12.45 L41.81,12.87 L41.82,13.29 L41.81,13.72 L41.79,14.14 L41.76,14.56 L41.74,14.96 L41.72,15.36 L41.71,15.74 L41.72,16.11 L41.75,16.47 L41.79,16.81 L41.87,17.14 L41.97,17.46 L42.10,17.77 L42.25,18.07 L42.44,18.36 L42.64,18.65 L42.88,18.94 L43.13,19.23 L43.40,19.52 L43.68,19.82 L43.96,20.12 L44.25,20.43 L44.53,20.75 L44.80,21.08 L45.06,21.41 L45.29,21.76 L45.50,22.12 L45.67,22.48 L45.81,22.86 L45.92,23.23 L45.98,23.62Z"/></svg>
     </div>
     <div>
       <div class="status-title" id="status-title">Завантаження…</div>
@@ -211,50 +140,25 @@ footer { margin-top: 28px; color: var(--on-surface-variant); font-size: 13px; te
       <div class="status-queue" id="status-queue"></div>
     </div>
   </section>
-  <div class="meta">
-    <div class="updated" id="updated"></div>
-    <button class="icon-btn" id="refresh" type="button" aria-label="Оновити" title="Оновити">
-      <svg viewBox="0 -960 960 960"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>
-    </button>
-  </div>
+  <p class="stale" id="stale" role="status" hidden></p>
 
-  </div>
-
-  <div class="a-queue">
   <h2>Ваш графік</h2>
   <div class="pair areas" id="areas" role="group" aria-label="Графік"></div>
   <p class="area-hint" id="area-hint"></p>
+
   <h2>Ваша черга</h2>
   <div class="queues" id="queues" role="group" aria-label="Черга"></div>
-  </div>
 
-  <div class="a-days">
-  <h2 class="days-title" id="days-title">Графік</h2>
-  <div id="days"></div>
-  <div class="legend" aria-hidden="true">
-    <span><i class="s-on"></i>Світло є</span>
-    <span><i class="s-off"></i>Відключення</span>
-    <span><i style="background:var(--primary)"></i>Зараз</span>
-    <span><i class="s-past-on"></i>Минуло</span>
-  </div>
-  </div>
+  <div class="days" id="days"></div>
 
-  <div class="a-actions">
-  <div class="actions">
-    <a class="btn btn-filled" href="https://github.com/PalamarchukOleksii/cherkasy-region-blackout/releases/latest">
-      <svg viewBox="0 -960 960 960"><path d="M360-360H236q-24 0-35.5-21.5T203-423l299-430q10-14 26-19.5t33 .5q17 6 25 21t6 32l-32 259h155q26 0 36.5 23t-6.5 43L416-100q-11 13-27 17t-31-3q-15-7-23.5-21.5T328-139l32-221Z"/></svg>Віджет для Android
-    </a>
-    <a class="btn btn-tonal" id="source" href="https://www.cherkasyoblenergo.com/media?lang=uk" rel="noopener">Графік на сайті Черкасиобленерго</a>
-  </div>
+  <a class="btn" href="https://github.com/PalamarchukOleksii/cherkasy-region-blackout/releases/latest">Додати віджет на Android</a>
   <div class="links">
+    <a id="source" href="https://www.cherkasyoblenergo.com/media?lang=uk" rel="noopener">Графік на сайті Черкасиобленерго</a>
     <a href="https://www.cherkasyoblenergo.com/off" rel="noopener">Не знаєте чергу? Пошук за адресою</a>
-  </div>
-  </div>
   </div>
 
   <footer>
-    Неофіційний сайт, не пов'язаний із Черкасиобленерго. Дані оновлюються кожні 15 хвилин.<br>
-    <a href="https://github.com/PalamarchukOleksii/cherkasy-region-blackout">Код на GitHub</a>
+    Неофіційний сайт, не пов'язаний із Черкасиобленерго. <a href="https://github.com/PalamarchukOleksii/cherkasy-region-blackout">Код на GitHub</a>
   </footer>
 </main>
 
@@ -277,7 +181,7 @@ const AREAS = {
   region: { label: "Вся область", queues: QUEUES },
   uman: { label: "Уманський район", queues: QUEUES.filter((q) => q.endsWith(".2")) },
 };
-const SLOT = 30;
+const LIST_URL = "https://www.cherkasyoblenergo.com/media?lang=uk";
 const $ = (id) => document.getElementById(id);
 let snapshot = null;
 let area = initialArea();
@@ -301,7 +205,7 @@ function queueIn(a, q) {
 /** Uman picked but no temporary schedule in force: the regional ГПВ is shown instead. */
 const fallback = () => area === "uman" && snapshot?.fetchedAt > 0 && !snapshot.umanDays?.length;
 const days = () => (area === "uman" && !fallback() ? snapshot?.umanDays : snapshot?.days) || [];
-const queueLabel = () => (area === "uman" && !fallback() ? `Умань, черга ${queue}` : `Черга ${queue}`);
+const queueLabel = () => (area === "uman" ? `Умань, черга ${queue}` : `Черга ${queue}`);
 
 /** Current Kyiv date (YYYY-MM-DD) and minute of day, whatever the viewer's time zone. */
 function kyivNow(ms = Date.now()) {
@@ -343,18 +247,7 @@ function hhmm(min) {
   const m = min % 1440;
   return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 }
-const timeText = (min) => `<span class="time">${hhmm(min)}</span>` + (min > 1440 ? " завтра" : "");
-
-function slots(day, nowMin) {
-  const ivs = day?.queues?.[queue] || [];
-  return Array.from({ length: 1440 / SLOT }, (_, i) => {
-    const s = i * SLOT, e = s + SLOT;
-    const off = ivs.some((iv) => iv.start < e && iv.end > s);
-    if (nowMin != null && e <= nowMin) return off ? "past-off" : "past-on";
-    if (nowMin != null && nowMin >= s && nowMin < e) return off ? "now-off" : "now-on";
-    return off ? "off" : "on";
-  });
-}
+const timeText = (min) => hhmm(min) + (min > 1440 ? " завтра" : "");
 
 function renderStatus(now) {
   const st = status(now);
@@ -364,7 +257,7 @@ function renderStatus(now) {
     off: () => ["Світла немає", `Увімкнуть о ${timeText(st.until)}`],
     notPublished: () => ["Немає графіка", "На сьогодні ще не опубліковано"],
     unreadable: () => ["Графік незрозумілий", "Не вдалося розібрати — перевірте на сайті"],
-    noData: () => ["Немає даних", snapshot?.lastError ? "Не вдалося завантажити графік" : "Завантаження…"],
+    noData: () => ["Немає даних", snapshot?.lastError ? `Помилка: ${snapshot.lastError}` : "Завантаження…"],
   }[st.kind]();
   const card = $("status");
   if (card.dataset.kind !== kind) {
@@ -374,20 +267,17 @@ function renderStatus(now) {
     $("icon").setAttribute("class", "icon");
   }
   $("status-title").textContent = title;
-  $("status-detail").innerHTML = detail;
+  $("status-detail").textContent = detail;
   $("status-queue").textContent = queueLabel();
-  $("days-title").textContent = `Графік · ${queueLabel().toLowerCase()}`;
 }
 
-function renderUpdated() {
-  const el = $("updated");
-  if (!snapshot || !snapshot.fetchedAt) { el.textContent = ""; el.classList.remove("stale"); return; }
-  const at = new Date(snapshot.fetchedAt);
-  const sameDay = kyivNow(at.getTime()).date === kyivNow().date;
-  const fmt = new Intl.DateTimeFormat("uk", { timeZone: "Europe/Kyiv", hour: "2-digit", minute: "2-digit", ...(sameDay ? {} : { day: "numeric", month: "long" }) });
-  const stale = Date.now() - snapshot.fetchedAt > 60 * 60_000 || !!snapshot.lastError;
-  el.textContent = (stale ? "Дані можуть бути застарілими · " : "Оновлено о ") + fmt.format(at);
-  el.classList.toggle("stale", stale);
+/** Only shown when the data can't be trusted to be current; fresh data needs no extra line. */
+function renderStale() {
+  const el = $("stale");
+  el.hidden = !snapshot?.fetchedAt || !(snapshot.lastError || Date.now() - snapshot.fetchedAt > 60 * 60_000);
+  if (el.hidden) return;
+  const fmt = new Intl.DateTimeFormat("uk", { timeZone: "Europe/Kyiv", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  el.textContent = "Дані можуть бути застарілими · " + fmt.format(snapshot.fetchedAt);
 }
 
 function renderAreas() {
@@ -431,40 +321,24 @@ function renderQueues() {
 }
 
 function renderDays(now) {
-  const root = $("days");
-  root.replaceChildren();
-  const dateFmt = new Intl.DateTimeFormat("uk", { timeZone: "UTC", day: "numeric", month: "long" });
+  let html = "";
   for (const [label, iso] of [["Сьогодні", now.date], ["Завтра", addDays(now.date, 1)]]) {
     const day = dayOf(iso);
-    const sec = document.createElement("section");
-    sec.className = "day";
-    sec.innerHTML = `<div class="day-head"><strong>${label}</strong><span>${dateFmt.format(new Date(iso + "T00:00:00Z"))}</span></div>`;
-    if (!day) {
-      sec.insertAdjacentHTML("beforeend", `<div class="empty">Графік ще не опубліковано</div>`);
-    } else if (!Object.keys(day.queues).length) {
-      sec.insertAdjacentHTML("beforeend", `<div class="empty">Не вдалося розібрати графік — перевірте на сайті</div>`);
-    } else {
-      const sl = slots(day, iso === now.date ? now.min : null);
-      const nowHour = sl.findIndex((s) => s.startsWith("now")) >> 1;
-      let bar = `<div class="bar" role="img" aria-label="Графік на ${label.toLowerCase()}">`;
-      for (let h = 0; h < 24; h++) bar += `<div class="hour${h === nowHour && sl.some((s) => s.startsWith("now")) ? " now" : ""}"><i class="s-${sl[h * 2]}"></i><i class="s-${sl[h * 2 + 1]}"></i></div>`;
-      bar += `</div><div class="hours">${["00","03","06","09","12","15","18","21"].map((h) => `<span>${h}</span>`).join("")}</div>`;
-      const ranges = day.queues[queue] || [];
-      const chips = ranges.length
-        ? ranges.map((r) => `<span class="chip">${hhmm(r.start)}–${hhmm(r.end)}</span>`).join("")
-        : `<span class="chip none">Без відключень</span>`;
-      sec.insertAdjacentHTML("beforeend", bar + `<div class="chips">${chips}</div>`);
-    }
-    root.append(sec);
+    const ranges = day?.queues[queue] || [];
+    html += `<div class="day-label">${label}</div>`;
+    if (!day) html += `<div>Графік ще не опубліковано</div>`;
+    else if (!Object.keys(day.queues).length) html += `<div>Не вдалося розібрати графік — перевірте на сайті</div>`;
+    else if (!ranges.length) html += `<div class="chips"><span class="chip none">Без відключень</span></div>`;
+    else html += `<div class="chips">${ranges.map((r) => `<span class="chip">${hhmm(r.start)}–${hhmm(r.end)}</span>`).join("")}</div>`;
   }
-  const src = dayOf(now.date)?.sourceUrl;
-  if (src) $("source").href = src;
+  $("days").innerHTML = html;
+  $("source").href = dayOf(now.date)?.sourceUrl || LIST_URL;
 }
 
 function render() {
   const now = kyivNow();
   renderStatus(now);
-  renderUpdated();
+  renderStale();
   renderAreas();
   renderQueues();
   renderDays(now);
@@ -478,8 +352,6 @@ function select(a, q) {
 }
 
 async function load() {
-  const btn = $("refresh");
-  btn.classList.add("busy");
   if (!snapshot) $("status").classList.add("busy");
   try {
     const res = await fetch("schedule.json?t=" + Date.now(), { cache: "no-store" });
@@ -488,20 +360,18 @@ async function load() {
   } catch (e) {
     if (!snapshot) snapshot = { fetchedAt: 0, days: [], lastError: String(e) };
   } finally {
-    btn.classList.remove("busy");
     $("status").classList.remove("busy");
     render();
   }
 }
 
-$("refresh").addEventListener("click", load);
 window.addEventListener("hashchange", () => {
   const a = Object.hasOwn(AREAS, hashParam("a") ?? "") ? hashParam("a") : "region";
   const q = queueIn(a, initialQueue());
   if (a !== area || q !== queue) select(a, q);
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-setInterval(render, 30_000);       // the "now" slot and status move with the clock
+setInterval(render, 30_000);       // the status moves with the clock
 setInterval(load, 5 * 60_000);     // new data lands every 15 min
 render();
 load();
