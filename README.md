@@ -19,7 +19,8 @@ No Android, or don't want to install anything? The same schedule is on the web:
 **https://palamarchukoleksii.github.io/cherkasy-region-blackout/**. Pick your queue and bookmark the page;
 the queue is kept in the link (e.g. `#q=3.2`, or `#a=uman&q=3.2` for Uman district's temporary schedule).
 
-[.github/workflows/pages.yml](.github/workflows/pages.yml) rebuilds it every 15 minutes: `:web` fetches the
+[.github/workflows/pages.yml](.github/workflows/pages.yml) rebuilds it, started every 15 minutes by the Cloudflare
+Worker in [worker/](worker/) (it needs a `GITHUB_TOKEN` secret with Actions read and write): `:web` fetches the
 schedule with the same `:core` code as the app and publishes `schedule.json` next to the static page in
 [web/site/](web/site/). One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
 
