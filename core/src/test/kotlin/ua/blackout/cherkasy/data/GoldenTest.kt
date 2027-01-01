@@ -23,7 +23,7 @@ class GoldenTest {
     private data class Post(val file: String, val slugDate: String, val region: DaySchedule, val uman: DaySchedule?)
 
     @Serializable
-    private data class Golden(val lists: List<ListPage>, val posts: List<Post>, val temporary: DaySchedule, val combined: DaySchedule)
+    private data class Golden(val lists: List<ListPage>, val posts: List<Post>, val temporary: DaySchedule, val combined: DaySchedule, val combinedPartial: DaySchedule)
 
     private fun fixture(name: String) = javaClass.classLoader!!.getResource(name)!!.readText()
 
@@ -34,6 +34,13 @@ class GoldenTest {
         "onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-1",
         "onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-2",
     ).map { "versions-2026-10-18/$it.html" }
+
+    /** The first update was drafted the evening before, posted at 09:25, and lists only later hours. */
+    private val partial = listOf(
+        "hrafik-pohodynnykh-vidklyuchen-hpv-na-1-sichnya",
+        "onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-1-sichnya",
+        "onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-1-sichnya-1",
+    ).map { "versions-2027-01-01/$it.html" }
 
     @Test
     fun parserMatchesGolden() {
@@ -47,6 +54,7 @@ class GoldenTest {
         }
         val posts = (versions + "versions-2026-10-18/mislabelled-19-as-18-zhovtnya-4.html" + "post-2026-10-18.html").map { it to october }
             .plus("post-2026-11-24-with-uman.html" to LocalDate.of(2026, 11, 24))
+            .plus(partial.map { it to LocalDate.of(2027, 1, 1) })
             .map { (file, date) ->
                 val (region, uman) = ScheduleParser.parsePostSections(date, file, fixture(file))
                 Post(file, date.toString(), region, uman)
@@ -57,6 +65,7 @@ class GoldenTest {
             posts,
             ScheduleParser.parseTemporaryPost(temporaryFile, fixture(temporaryFile), LocalDate.of(2026, 11, 17)),
             Timeline.combineVersions(posts.filter { it.file in versions }.map { it.region }),
+            Timeline.combineVersions(posts.filter { it.file in partial }.map { it.region }),
         )
         val json = Json { prettyPrint = true }
         if (System.getenv("UPDATE_GOLDEN") != null) {

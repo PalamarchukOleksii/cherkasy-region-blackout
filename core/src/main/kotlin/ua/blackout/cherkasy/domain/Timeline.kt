@@ -100,7 +100,8 @@ object Timeline {
      * Rebuilds one day from all its published versions. Each version counts only while it was in
      * effect — from its publish time until the next version — and the newest covers the rest of the
      * day. So an outage that already happened survives a later update that drops it, while one that
-     * was replaced before it started stays out.
+     * was replaced before it started stays out. Versions are ordered by publish time alone, so
+     * [DaySchedule.effectiveFrom] can only bring back past outages, never change which is newest.
      */
     fun combineVersions(versions: List<DaySchedule>): DaySchedule {
         val usable = versions.filter { it.queues.isNotEmpty() }
@@ -117,12 +118,11 @@ object Timeline {
                 else -> t.hour * 60 + t.minute
             }
         }
+        val starts = usable.map { minuteOf(it.effectiveFrom ?: it.publishedAt) }
         val queues = usable.flatMap { it.queues.keys }.distinct().associateWith { q ->
             mergeIntervals(
                 usable.flatMapIndexed { i, v ->
-                    val from = minuteOf(v.publishedAt)
-                    val to = if (i == usable.lastIndex) 1440 else minuteOf(usable[i + 1].publishedAt)
-                    clip(v.queues[q].orEmpty(), from, to)
+                    clip(v.queues[q].orEmpty(), starts[i], starts.drop(i + 1).minOrNull() ?: 1440)
                 },
             )
         }

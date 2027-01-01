@@ -14,6 +14,8 @@ const NO_BODY = "Не вдалося знайти текст графіка";
 const dayNumber = (iso) => Date.parse(iso + "T00:00:00Z") / 86_400_000;
 export const addDays = (iso, n) => new Date((dayNumber(iso) + n) * 86_400_000).toISOString().slice(0, 10);
 
+const minuteOfDay = (iso) => Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16));
+
 /** null for dates that don't exist, such as 31 February. */
 function isoDate(year, month, day) {
   const d = new Date(Date.UTC(year, month - 1, day));
@@ -60,17 +62,20 @@ export function findUmanPosts(html) {
 const titleOf = (html) => html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] ?? "";
 
 /** When a version took effect: the earlier of createdAt / publishedAt in the page's Nuxt data. */
-export function publishTime(html) {
+export const publishTime = (html) => postTimes(html)[0];
+
+/** The post's publishedAt and createdAt, earliest first. */
+function postTimes(html) {
   const text = html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)<\/script>/s)?.[1];
-  if (!text) return undefined;
+  if (!text) return [];
   let data;
-  try { data = JSON.parse(text); } catch { return undefined; }
-  if (!Array.isArray(data)) return undefined;
+  try { data = JSON.parse(text); } catch { return []; }
+  if (!Array.isArray(data)) return [];
   const post = data.find((x) => x && typeof x === "object" && !Array.isArray(x) && "publishedAt" in x);
   const times = ["publishedAt", "createdAt"]
     .map((key) => String(data[post?.[key]] ?? "").slice(0, 19))
     .filter((t) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(t));
-  return times.sort()[0]?.replace(/:00$/, ""); // like Kotlin's LocalDateTime.toString()
+  return times.sort().map((t) => t.replace(/:00$/, "")); // like Kotlin's LocalDateTime.toString()
 }
 
 /** The article's HTML, stored as a JSON string inside the page. */
@@ -137,14 +142,21 @@ function daySchedule(date, title, sourceUrl, text, publishedAt) {
 export function parsePostSections(slugDate, sourceUrl, html) {
   const title = titleOf(html);
   const date = dateFromTitle(title, slugDate) ?? slugDate;
-  const publishedAt = publishTime(html);
+  const times = postTimes(html);
+  const publishedAt = times[0];
   const body = extractBody(html);
   if (body === null) return { region: daySchedule(date, title, sourceUrl, null, publishedAt), uman: null };
   const [regionText, umanText] = splitUmanSection(toPlainText(body));
   const uman = umanText && daySchedule(date, title, sourceUrl, umanText, publishedAt);
+  const region = daySchedule(date, title, sourceUrl, regionText, publishedAt);
+  // An update drafted the evening before but posted during the day may list only the hours left.
+  // If nothing in it starts before it was posted, it says nothing about the earlier hours.
+  const posted = times.at(-1);
+  const firstOutage = Math.min(...Object.values(region.queues).flat().map((iv) => iv.start));
+  const effectiveFrom = posted > publishedAt && posted.slice(0, 10) === date && Number.isFinite(firstOutage) && firstOutage >= minuteOfDay(posted) ? posted : undefined;
   return {
-    region: daySchedule(date, title, sourceUrl, regionText, publishedAt),
-    uman: uman && Object.keys(uman.queues).length ? uman : null,
+    region: { ...region, effectiveFrom },
+    uman: uman && Object.keys(uman.queues).length ? { ...uman, effectiveFrom } : null,
   };
 }
 
@@ -173,7 +185,10 @@ const clip = (intervals = [], from, to) => intervals
 
 const byPublished = (a, b) => ((a.publishedAt ?? "") < (b.publishedAt ?? "") ? -1 : (a.publishedAt ?? "") > (b.publishedAt ?? "") ? 1 : 0);
 
-/** One day from all its versions: each counts from its publish time until the next one. */
+/**
+ * One day from all its versions: each counts from its publish time until the next one. They are
+ * ordered by publish time alone, so effectiveFrom can only bring back past outages.
+ */
 export function combineVersions(versions) {
   const usable = versions.filter((v) => Object.keys(v.queues).length).sort(byPublished);
   if (!usable.length) return versions.reduce((a, b) => (byPublished(a, b) < 0 ? b : a));
@@ -182,12 +197,13 @@ export function combineVersions(versions) {
   const minuteOf = (iso) => {
     if (!iso || iso.slice(0, 10) < newest.date) return 0;
     if (iso.slice(0, 10) > newest.date) return 1440;
-    return Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16));
+    return minuteOfDay(iso);
   };
+  const starts = usable.map((v) => minuteOf(v.effectiveFrom ?? v.publishedAt));
   const queues = {};
   for (const q of new Set(usable.flatMap((v) => Object.keys(v.queues)))) {
     queues[q] = mergeIntervals(usable.flatMap((v, i) =>
-      clip(v.queues[q], minuteOf(v.publishedAt), i === usable.length - 1 ? 1440 : minuteOf(usable[i + 1].publishedAt))));
+      clip(v.queues[q], starts[i], Math.min(1440, ...starts.slice(i + 1)))));
   }
   return { ...newest, queues };
 }

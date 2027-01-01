@@ -87,16 +87,19 @@ object ScheduleParser {
      * set publishedAt hours after the update was written). Both are Kyiv local time in the Nuxt
      * payload, stored as indices into its flat data array.
      */
-    fun publishTime(postHtml: String): LocalDateTime? {
-        val json = nuxtDataRe.find(postHtml)?.groupValues?.get(1) ?: return null
-        val arr = runCatching { Json.parseToJsonElement(json).jsonArray }.getOrNull() ?: return null
-        val post = arr.firstOrNull { it is JsonObject && "publishedAt" in it } as? JsonObject ?: return null
+    fun publishTime(postHtml: String): LocalDateTime? = postTimes(postHtml).minOrNull()
+
+    /** The post's publishedAt and createdAt, those that can be read. */
+    private fun postTimes(postHtml: String): List<LocalDateTime> {
+        val json = nuxtDataRe.find(postHtml)?.groupValues?.get(1) ?: return emptyList()
+        val arr = runCatching { Json.parseToJsonElement(json).jsonArray }.getOrNull() ?: return emptyList()
+        val post = arr.firstOrNull { it is JsonObject && "publishedAt" in it } as? JsonObject ?: return emptyList()
         fun resolve(key: String): LocalDateTime? {
             val index = (post[key] as? JsonPrimitive)?.intOrNull ?: return null
             val text = (arr.getOrNull(index) as? JsonPrimitive)?.contentOrNull ?: return null
             return runCatching { LocalDateTime.parse(text.take(19)) }.getOrNull()
         }
-        return listOfNotNull(resolve("publishedAt"), resolve("createdAt")).minOrNull()
+        return listOfNotNull(resolve("publishedAt"), resolve("createdAt"))
     }
 
     /** Extracts the article body HTML from the Nuxt payload (a JSON string with \u003C escapes). */
@@ -184,7 +187,8 @@ object ScheduleParser {
     fun parsePostSections(slugDate: LocalDate, sourceUrl: String, html: String): PostSections {
         val title = titleRe.find(html)?.groupValues?.get(1).orEmpty()
         val date = dateFromTitle(title, slugDate) ?: slugDate
-        val publishedAt = publishTime(html)?.toString()
+        val times = postTimes(html)
+        val publishedAt = times.minOrNull()?.toString()
         val body = extractBody(html)
             ?: return PostSections(
                 DaySchedule(date.toString(), title, sourceUrl, emptyMap(), error = "Не вдалося знайти текст графіка", publishedAt = publishedAt),
@@ -202,6 +206,15 @@ object ScheduleParser {
                 publishedAt = publishedAt,
             )
         }
-        return PostSections(day(regionText), umanText?.let(::day)?.takeIf { it.queues.isNotEmpty() })
+        val region = day(regionText)
+        // An update drafted the evening before but posted during the day may list only the hours left.
+        // If nothing in it starts before it was posted, it says nothing about the earlier hours.
+        val posted = times.maxOrNull()?.takeIf { it > times.min() && it.toLocalDate() == date }
+        val firstOutage = region.queues.values.flatten().minOfOrNull { it.start }
+        val effectiveFrom = posted?.takeIf { firstOutage != null && firstOutage >= it.hour * 60 + it.minute }?.toString()
+        return PostSections(
+            region.copy(effectiveFrom = effectiveFrom),
+            umanText?.let(::day)?.takeIf { it.queues.isNotEmpty() }?.copy(effectiveFrom = effectiveFrom),
+        )
     }
 }

@@ -29,8 +29,23 @@ test("posts match the Kotlin parser", () => {
 });
 
 test("combined versions match the Kotlin timeline", () => {
-  const versions = golden.posts.filter((p) => p.file.includes("versions-") && !p.file.includes("mislabelled"));
+  const versions = golden.posts.filter((p) => p.file.includes("versions-2026") && !p.file.includes("mislabelled"));
   assert.deepEqual(plain(s.combineVersions(versions.map((p) => p.region))), golden.combined);
+  const partial = golden.posts.filter((p) => p.file.includes("versions-2027"));
+  assert.deepEqual(plain(s.combineVersions(partial.map((p) => p.region))), golden.combinedPartial);
+});
+
+test("an update listing only the remaining hours doesn't erase the morning", () => {
+  const { queues } = golden.combinedPartial;
+  assert.deepEqual(queues["1.1"], [iv(0, 120), iv(360, 480), iv(810, 930), iv(1200, 1320)]);
+  assert.deepEqual(queues["5.2"], [iv(0, 120), iv(1080, 1200)]);
+});
+
+test("a late-posted older draft never overrides a newer version", () => {
+  const first = day("2027-01-01", { 1.1: [iv(0, 60), iv(590, 620)] }, { publishedAt: "2026-12-31T12:00" });
+  const draft = day("2027-01-01", { 1.1: [iv(700, 800)] }, { publishedAt: "2026-12-31T20:00", effectiveFrom: "2027-01-01T10:30" });
+  const newest = day("2027-01-01", { 1.1: [iv(900, 960)] }, { publishedAt: "2027-01-01T09:42" });
+  assert.deepEqual(s.combineVersions([draft, newest, first]).queues["1.1"], [iv(0, 60), iv(900, 960)]);
 });
 
 test("years roll over around New Year", () => {

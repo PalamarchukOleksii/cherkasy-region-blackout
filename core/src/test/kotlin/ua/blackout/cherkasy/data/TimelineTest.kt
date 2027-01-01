@@ -74,6 +74,19 @@ class TimelineTest {
     }
 
     @Test
+    fun lateDraftBringsBackTheMorningButNeverOverridesANewerVersion() {
+        fun version(publishedAt: String, effectiveFrom: String?, vararg ivs: Interval) =
+            DaySchedule("2027-01-01", "", "", mapOf("1.1" to ivs.toList()), publishedAt = publishedAt, effectiveFrom = effectiveFrom)
+        val first = version("2026-12-31T12:00", null, Interval(0, 60), Interval(590, 620))
+        val draft = version("2026-12-31T20:00", "2027-01-01T10:30", Interval(700, 800))
+        val newest = version("2027-01-01T09:42", null, Interval(900, 960))
+        // Until 09:42 the first version counts; the draft, posted after the newest, never does.
+        assertEquals(listOf(Interval(0, 60), Interval(900, 960)), Timeline.combineVersions(listOf(draft, newest, first)).queues["1.1"])
+        // Without a newer version, the first counts until the draft was posted.
+        assertEquals(listOf(Interval(0, 60), Interval(590, 620), Interval(700, 800)), Timeline.combineVersions(listOf(draft, first)).queues["1.1"])
+    }
+
+    @Test
     fun keepPastOnlyBeforePreviousFetch() {
         val old = DaySchedule("2026-10-18", "", "", mapOf("5.2" to listOf(Interval(480, 600), Interval(1080, 1200))))
         val new = DaySchedule("2026-10-18", "", "", mapOf("5.2" to listOf(Interval(720, 840), Interval(1080, 1200))))

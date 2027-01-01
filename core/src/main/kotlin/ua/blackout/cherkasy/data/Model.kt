@@ -21,6 +21,11 @@ data class DaySchedule(
     val error: String? = null,
     /** When this version took effect (Kyiv local, ISO); null if the page didn't say. */
     val publishedAt: String? = null,
+    /**
+     * Set when this version only lists the hours left after a later moment (see
+     * [ScheduleParser.parsePostSections]): until then, the version before it still counts.
+     */
+    val effectiveFrom: String? = null,
 )
 
 @Serializable

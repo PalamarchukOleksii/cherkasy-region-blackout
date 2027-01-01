@@ -2,6 +2,7 @@ name = "blackout-schedule"
 main = "index.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
+preview_urls = false # only the real address, no extra one per version
 
 # The last good schedule. Without an id, `wrangler deploy` creates the namespace itself.
 [[kv_namespaces]]
