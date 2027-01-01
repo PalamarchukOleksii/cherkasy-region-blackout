@@ -45,7 +45,7 @@ import androidx.glance.background
 import androidx.compose.ui.unit.TextUnit
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
-import ua.blackout.cherkasy.config.ConfigActivity
+import ua.blackout.cherkasy.config.MainActivity
 import ua.blackout.cherkasy.data.Area
 import ua.blackout.cherkasy.data.KYIV
 import ua.blackout.cherkasy.data.ScheduleRepository
@@ -101,11 +101,11 @@ private fun WidgetContent(snapshot: Snapshot?, area: Area, queue: String, now: Z
     val size = LocalSize.current
     val status = Timeline.status(snapshot, queue, now)
     val openConfig = actionStartActivity(
-        Intent(context, ConfigActivity::class.java)
+        Intent(context, MainActivity::class.java)
             .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
             .setData(Uri.parse("blackout://widget/$appWidgetId")),
     )
-    val openApp = actionStartActivity(Intent(context, ConfigActivity::class.java))
+    val openApp = actionStartActivity(Intent(context, MainActivity::class.java))
     val ui = UiState(snapshot, area, queue, now, status, openConfig, openApp)
 
     val root = GlanceModifier.fillMaxSize()

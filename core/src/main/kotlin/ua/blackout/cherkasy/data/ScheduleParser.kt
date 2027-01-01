@@ -45,6 +45,9 @@ object ScheduleParser {
     /** "…/media/tymchasovi-hrafiky-vidklyuchen-v-umanskomu-rayoni" and its "onovleno-…" versions. */
     private val mediaLinkRe = Regex("""href="(/media/[^"?]+)(?:\?[^"]*)?"""")
 
+    /** Whether this is really the news list, not an error or maintenance page served with HTTP 200. */
+    fun isNewsList(html: String): Boolean = mediaLinkRe.containsMatchIn(html)
+
     /** Paths of the Uman temporary-schedule posts on a list page (each once, in page order). */
     fun findUmanPosts(listHtml: String): List<String> =
         mediaLinkRe.findAll(listHtml).map { it.groupValues[1] }

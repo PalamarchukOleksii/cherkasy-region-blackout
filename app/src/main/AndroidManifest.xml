@@ -5,6 +5,14 @@
     <!-- Alarms don't survive a reboot; re-arm the widget tick right away instead of waiting for WorkManager. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Flip the status at the minute an outage starts or ends. Granted automatically. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- The optional lock-screen status is a notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets the app ask (only when the user taps the button) to refresh on time in the background. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
     <application
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
@@ -13,16 +21,29 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
-            android:name=".config.ConfigActivity"
+            android:name=".config.MainActivity"
             android:exported="true">
+            <!-- "Additional settings" in the system's App info: a way in even with the icon hidden. -->
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+
+        <!-- The launcher icon, switched off by LauncherIcon. Keeps the activity's old name so icons
+             already on home screens survive the update. -->
+        <activity-alias
+            android:name=".config.ConfigActivity"
+            android:targetActivity=".config.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <receiver
             android:name=".widget.BlackoutWidgetReceiver"

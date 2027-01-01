@@ -65,7 +65,6 @@ import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
-import androidx.glance.appwidget.updateAll
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import kotlinx.coroutines.launch
 import ua.blackout.cherkasy.R
@@ -86,8 +85,8 @@ import ua.blackout.cherkasy.widget.FallbackLight
 import ua.blackout.cherkasy.widget.AREA_KEY
 import ua.blackout.cherkasy.widget.QUEUE_KEY
 import ua.blackout.cherkasy.widget.QueuePrefs
-import ua.blackout.cherkasy.work.RefreshWorker
-import ua.blackout.cherkasy.work.TickScheduler
+import ua.blackout.cherkasy.widget.LockScreenStatus
+import ua.blackout.cherkasy.work.Updates
 import androidx.lifecycle.lifecycleScope
 import java.time.ZonedDateTime
 
@@ -96,7 +95,7 @@ import java.time.ZonedDateTime
  * chosen queue becomes the default and is applied to every placed widget.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-class ConfigActivity : ComponentActivity() {
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -106,9 +105,8 @@ class ConfigActivity : ComponentActivity() {
         // Opening the app revives widgets left on the loading layout after an update or force-stop
         // (some launchers, e.g. MIUI, don't redeliver APPWIDGET_UPDATE to a stopped app).
         lifecycleScope.launch {
-            BlackoutWidget().updateAll(this@ConfigActivity)
-            RefreshWorker.schedulePeriodic(this@ConfigActivity)
-            TickScheduler.schedule(this@ConfigActivity)
+            Updates.render(this@MainActivity)
+            Updates.start(this@MainActivity)
         }
 
         setContent {
@@ -118,8 +116,8 @@ class ConfigActivity : ComponentActivity() {
                 var area by remember { mutableStateOf(QueuePrefs.defaultArea(this)) }
                 LaunchedEffect(widgetId) {
                     if (widgetMode) runCatching {
-                        val glanceId = GlanceAppWidgetManager(this@ConfigActivity).getGlanceIdBy(widgetId)
-                        getAppWidgetState(this@ConfigActivity, PreferencesGlanceStateDefinition, glanceId)
+                        val glanceId = GlanceAppWidgetManager(this@MainActivity).getGlanceIdBy(widgetId)
+                        getAppWidgetState(this@MainActivity, PreferencesGlanceStateDefinition, glanceId)
                     }.getOrNull()?.let { state ->
                         state[QUEUE_KEY]?.let { queue = it }
                         // A widget from before areas existed follows the regional schedule.
@@ -154,7 +152,8 @@ class ConfigActivity : ComponentActivity() {
             }
             BlackoutWidget().update(this, id)
         }
-        RefreshWorker.schedulePeriodic(this)
+        LockScreenStatus.update(this)
+        Updates.start(this)
         if (widgetMode) {
             setResult(RESULT_OK, resultIntent(widgetId))
             finish()
@@ -168,6 +167,7 @@ class ConfigActivity : ComponentActivity() {
     private suspend fun pin(area: Area, queue: String) {
         QueuePrefs.setDefault(this, queue) // new widgets start on the default queue and area
         QueuePrefs.setDefaultArea(this, area)
+        LockScreenStatus.update(this)
         val ok = GlanceAppWidgetManager(this).requestPinGlanceAppWidget(BlackoutWidgetReceiver::class.java)
         if (!ok) Toast.makeText(this, "Лаунчер не підтримує додавання віджетів з додатка", Toast.LENGTH_LONG).show()
     }
@@ -209,7 +209,7 @@ private fun ConfigScreen(
         if (stale) {
             refreshing = true
             ScheduleRepository.refresh(context)
-            BlackoutWidget().updateAll(context)
+            Updates.render(context)
             refreshing = false
         }
     }
@@ -271,6 +271,10 @@ private fun ConfigScreen(
                 ) {
                     Text("Додати віджет на екран", style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight))
                 }
+            }
+            if (!widgetMode) {
+                Spacer(Modifier.height(28.dp))
+                SystemSettings()
             }
             Spacer(Modifier.height(8.dp))
             // The widget opens this screen; the original post is one tap away from here.

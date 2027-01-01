@@ -2,9 +2,16 @@
 
 Material 3 Expressive Android home-screen widget (Jetpack Glance) for the hourly power outage schedule (ГПВ) in Cherkasy region.
 
-- **Data:** the app scrapes cherkasyoblenergo.com on the phone; no server is needed.
+- **Data:** the app scrapes cherkasyoblenergo.com on the phone. If the site is down, it uses the copy published by the
+  [web version](#web-version).
 - **Past outages kept:** it merges every "Оновлено…" version of the day, so outages that already happened stay on the bar.
 - **Dates from titles:** each schedule's date comes from the post title, because the URLs are sometimes off by a day.
+- **Updates:** every 30 minutes, with a catch-up when the phone wakes with old data and retries after a failure.
+- **Lock screen** (optional): a silent pinned notification with the current status. Android versions that support
+  lock-screen widgets can use the widget there too.
+- **Hidden icon** (optional): the app then opens from the widget, or from App info → additional settings. The icon
+  comes back when the last widget is removed. Stock Android 10+ still lists the app in the drawer, as a shortcut
+  to App info; apps can't turn that off.
 - **Colors** follow the wallpaper (dynamic color).
 - **Tapping the widget** opens the app; the link to the original post is in the app.
 

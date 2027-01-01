@@ -4,8 +4,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import ua.blackout.cherkasy.domain.Timeline
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
 import java.time.Instant
@@ -24,6 +27,8 @@ object ScheduleFetcher {
         withContext(Dispatchers.IO) {
             val today = LocalDate.now(KYIV)
             val listHtml = getText(ScheduleParser.LIST_URL, userAgent)
+            // Without this check an error page would replace good data with "not published".
+            if (!ScheduleParser.isNewsList(listHtml)) throw IOException("Unexpected page instead of the news list")
             coroutineScope {
                 val daily = async { fetchDaily(listHtml, today, userAgent) }
                 val temporary = async { fetchTemporaryPosts(listHtml, previous, today, userAgent) }
@@ -111,13 +116,42 @@ object ScheduleFetcher {
         return (ScheduleParser.dateFromTitle(day.title, date) ?: date) == date
     }
 
-    private fun getText(url: String, userAgent: String): String {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    /** A snapshot already built and published by the web version (see :web). */
+    suspend fun fetchPublished(url: String, userAgent: String): Snapshot =
+        withContext(Dispatchers.IO) { json.decodeFromString<Snapshot>(getText(url, userAgent)) }
+
+    /**
+     * What to show when the site couldn't be fetched because of [error]: the [published] copy if it's
+     * newer than [previous]. The error stays unless that copy is recent, so old data is still marked.
+     */
+    fun fallback(previous: Snapshot?, published: Snapshot?, error: String, now: Long = System.currentTimeMillis()): Snapshot {
+        if (published != null && published.fetchedAt > (previous?.fetchedAt ?: 0)) {
+            return published.copy(lastError = error.takeIf { now - published.fetchedAt > PUBLISHED_FRESH_MS })
+        }
+        return previous?.copy(lastError = error) ?: Snapshot(fetchedAt = 0, days = emptyList(), lastError = error)
+    }
+
+    private const val PUBLISHED_FRESH_MS = 45 * 60_000L
+
+    /** One more try after a pause: right after the phone wakes, the first request often fails. */
+    private suspend fun getText(url: String, userAgent: String): String =
+        try {
+            getOnce(url, userAgent)
+        } catch (_: IOException) {
+            delay(2_000)
+            getOnce(url, userAgent)
+        }
+
+    private fun getOnce(url: String, userAgent: String): String {
         val conn = URI(url).toURL().openConnection() as HttpURLConnection
         conn.connectTimeout = 15_000
         conn.readTimeout = 20_000
         conn.setRequestProperty("User-Agent", userAgent)
         try {
             val code = conn.responseCode
+            if (code >= 500) throw IOException("HTTP $code") // worth retrying, unlike 4xx
             if (code !in 200..299) throw IllegalStateException("HTTP $code")
             return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
         } finally {

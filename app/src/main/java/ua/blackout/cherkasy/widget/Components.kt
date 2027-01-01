@@ -59,9 +59,9 @@ private fun lookFor(status: PowerStatus): StatusLook {
     }
 }
 
-private class StatusText(val title: String, val label: String, val time: String?, val tomorrow: Boolean)
+internal class StatusText(val title: String, val label: String, val time: String?, val tomorrow: Boolean)
 
-private fun textFor(status: PowerStatus) = when (status) {
+internal fun textFor(status: PowerStatus) = when (status) {
     is PowerStatus.Off -> StatusText("Світла немає", "Увімкнуть о", Timeline.hhmm(status.until), Timeline.isTomorrow(status.until))
     is PowerStatus.On -> status.nextOff?.let { next ->
         StatusText("Світло є", "Відключення о", Timeline.hhmm(next), Timeline.isTomorrow(next))

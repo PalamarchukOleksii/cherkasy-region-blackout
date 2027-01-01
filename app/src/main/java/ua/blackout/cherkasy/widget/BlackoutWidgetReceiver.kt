@@ -7,23 +7,24 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.ActionCallback
 import kotlinx.coroutines.flow.MutableStateFlow
+import ua.blackout.cherkasy.config.LauncherIcon
 import ua.blackout.cherkasy.data.Area
 import ua.blackout.cherkasy.work.RefreshWorker
-import ua.blackout.cherkasy.work.TickScheduler
+import ua.blackout.cherkasy.work.Updates
 
 class BlackoutWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget = BlackoutWidget()
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         super.onUpdate(context, appWidgetManager, appWidgetIds)
-        RefreshWorker.schedulePeriodic(context)
-        TickScheduler.schedule(context)
+        // Also runs every 30 minutes (updatePeriodMillis): a second way to refresh if WorkManager is held back.
+        Updates.start(context)
     }
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        RefreshWorker.cancel(context)
-        TickScheduler.cancel(context)
+        Updates.stopIfUnused(context)
+        LauncherIcon.restoreIfUnreachable(context)
     }
 }
 
