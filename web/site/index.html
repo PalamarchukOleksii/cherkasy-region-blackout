@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Crect y='-960' width='960' height='960' rx='240' fill='%23F5BD48'/%3E%3Cg transform='translate(192 -192) scale(.6)'%3E%3Cpath fill='%23402D00' d='M360-360H236q-24 0-35.5-21.5T203-423l299-430q10-14 26-19.5t33 .5q17 6 25 21t6 32l-32 259h155q26 0 36.5 23t-6.5 43L416-100q-11 13-27 17t-31-3q-15-7-23.5-21.5T328-139l32-221Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..1000&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..1000&display=optional" rel="stylesheet"> <!-- optional: never swaps the font under text already shown -->
 <style>
 /* Same palette as the app's amber fallback scheme (WidgetTheme.kt). */
 :root {
@@ -43,7 +43,7 @@
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0; background: var(--surface); color: var(--on-surface);
   font-family: "Roboto Flex", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -71,7 +71,7 @@ h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 24px 0 12px; 
 .status.busy .loader { display: block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .status-title { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: 0; }
-.status-detail { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; overflow-wrap: anywhere; }
+.status-detail { min-height: 24px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; overflow-wrap: anywhere; }
 .status-queue { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; opacity: .75; }
 .stale { margin: 12px 0 0; padding: 8px 16px; border-radius: 16px; background: var(--error-container); color: var(--on-error-container); }
 
@@ -100,6 +100,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--primary); outli
 /* DayRanges */
 .days { display: grid; gap: 10px; margin-top: 20px; }
 .day-label { color: var(--on-surface-variant); font-weight: 500; letter-spacing: .1px; }
+/* As tall as a row of chips whatever it says, so nothing below moves when the data arrives. */
+.day-text { min-height: 32px; display: flex; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { padding: 6px 14px; border-radius: 999px; font-weight: 700; letter-spacing: .1px; background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .chip.none { background: var(--secondary-container); color: var(--on-secondary-container); }
@@ -185,12 +187,21 @@ const LIST_URL = "https://www.cherkasyoblenergo.com/media?lang=uk";
 // Live data, read from that site by the Cloudflare Worker in worker/.
 const DATA_URL = "https://blackout-schedule.oleksiypalamarchuck.workers.dev/schedule.json";
 const $ = (id) => document.getElementById(id);
-let snapshot = null;
+let snapshot = cachedSnapshot();
+let checking = true; // a fetch has just started: old data isn't called old until it has had a moment
 let area = initialArea();
 let queue = queueIn(area, initialQueue());
 
 function hashParam(k) { return new URLSearchParams(location.hash.slice(1)).get(k); }
 function saved(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+/** The last visit's data, shown at once while fresh data loads; only if it covers today. */
+function cachedSnapshot() {
+  try {
+    const s = JSON.parse(saved("snapshot"));
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format();
+    return s.days.some((d) => d.date === today) ? s : null;
+  } catch (_) { return null; }
+}
 function initialArea() {
   for (const a of [hashParam("a"), saved("area")]) if (a && Object.hasOwn(AREAS, a)) return a;
   return "region";
@@ -231,7 +242,8 @@ function mergeIntervals(ivs) {
 }
 
 function status(now) {
-  if (!snapshot || (snapshot.fetchedAt === 0 && !snapshot.days.length)) return { kind: "noData" };
+  if (!snapshot) return { kind: "loading" };
+  if (snapshot.fetchedAt === 0 && !snapshot.days.length) return { kind: "noData" };
   const today = dayOf(now.date);
   if (!today) return { kind: "notPublished" };
   if (!Object.keys(today.queues).length) return { kind: "unreadable" };
@@ -259,7 +271,8 @@ function renderStatus(now) {
     off: () => ["Світла немає", `Увімкнуть о ${timeText(st.until)}`],
     notPublished: () => ["Немає графіка", "На сьогодні ще не опубліковано"],
     unreadable: () => ["Графік незрозумілий", "Не вдалося розібрати — перевірте на сайті"],
-    noData: () => ["Немає даних", snapshot?.lastError ? `Помилка: ${snapshot.lastError}` : "Завантаження…"],
+    loading: () => ["Завантаження…", ""],
+    noData: () => ["Немає даних", `Помилка: ${snapshot.lastError}`],
   }[st.kind]();
   const card = $("status");
   if (card.dataset.kind !== kind) {
@@ -276,7 +289,7 @@ function renderStatus(now) {
 /** Only shown when the data can't be trusted to be current; fresh data needs no extra line. */
 function renderStale() {
   const el = $("stale");
-  el.hidden = !snapshot?.fetchedAt || !(snapshot.lastError || Date.now() - snapshot.fetchedAt > 5 * 60_000);
+  el.hidden = !snapshot?.fetchedAt || !(snapshot.lastError || (!checking && Date.now() - snapshot.fetchedAt > 5 * 60_000));
   if (el.hidden) return;
   const fmt = new Intl.DateTimeFormat("uk", { timeZone: "Europe/Kyiv", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   el.textContent = "Дані можуть бути застарілими · " + fmt.format(snapshot.fetchedAt);
@@ -328,9 +341,10 @@ function renderDays(now) {
     const day = dayOf(iso);
     const ranges = day?.queues[queue] || [];
     html += `<div class="day-label">${label}</div>`;
-    if (!snapshot?.fetchedAt) html += `<div>Немає даних</div>`; // not the same as "not published"
-    else if (!day) html += `<div>Графік ще не опубліковано</div>`;
-    else if (!Object.keys(day.queues).length) html += `<div>Не вдалося розібрати графік — перевірте на сайті</div>`;
+    if (!snapshot) html += `<div class="day-text">…</div>`;
+    else if (!snapshot.fetchedAt) html += `<div class="day-text">Немає даних</div>`; // not the same as "not published"
+    else if (!day) html += `<div class="day-text">Графік ще не опубліковано</div>`;
+    else if (!Object.keys(day.queues).length) html += `<div class="day-text">Не вдалося розібрати графік — перевірте на сайті</div>`;
     else if (!ranges.length) html += `<div class="chips"><span class="chip none">Без відключень</span></div>`;
     else html += `<div class="chips">${ranges.map((r) => `<span class="chip">${hhmm(r.start)}–${hhmm(r.end)}</span>`).join("")}</div>`;
   }
@@ -356,14 +370,19 @@ function select(a, q) {
 
 async function load() {
   if (!snapshot) $("status").classList.add("busy");
+  checking = true;
+  const slow = setTimeout(() => { checking = false; render(); }, 2_000);
   try {
     const res = await fetch(DATA_URL, { cache: "no-store", signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error("HTTP " + res.status);
     snapshot = await res.json();
+    if (snapshot.fetchedAt) try { localStorage.setItem("snapshot", JSON.stringify(snapshot)); } catch (_) {}
   } catch (e) {
     // Keep what's on screen, but say right away that it may be old.
     snapshot = { fetchedAt: 0, days: [], ...snapshot, lastError: String(e) };
   } finally {
+    clearTimeout(slow);
+    checking = false;
     $("status").classList.remove("busy");
     render();
   }
