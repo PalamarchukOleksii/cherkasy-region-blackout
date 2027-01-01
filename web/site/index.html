@@ -182,6 +182,8 @@ const AREAS = {
   uman: { label: "Уманський район", queues: QUEUES.filter((q) => q.endsWith(".2")) },
 };
 const LIST_URL = "https://www.cherkasyoblenergo.com/media?lang=uk";
+// Live data, read from that site by the Cloudflare Worker in worker/.
+const DATA_URL = "https://blackout-schedule.oleksiypalamarchuck.workers.dev/schedule.json";
 const $ = (id) => document.getElementById(id);
 let snapshot = null;
 let area = initialArea();
@@ -274,7 +276,7 @@ function renderStatus(now) {
 /** Only shown when the data can't be trusted to be current; fresh data needs no extra line. */
 function renderStale() {
   const el = $("stale");
-  el.hidden = !snapshot?.fetchedAt || !(snapshot.lastError || Date.now() - snapshot.fetchedAt > 60 * 60_000);
+  el.hidden = !snapshot?.fetchedAt || !(snapshot.lastError || Date.now() - snapshot.fetchedAt > 5 * 60_000);
   if (el.hidden) return;
   const fmt = new Intl.DateTimeFormat("uk", { timeZone: "Europe/Kyiv", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   el.textContent = "Дані можуть бути застарілими · " + fmt.format(snapshot.fetchedAt);
@@ -326,7 +328,8 @@ function renderDays(now) {
     const day = dayOf(iso);
     const ranges = day?.queues[queue] || [];
     html += `<div class="day-label">${label}</div>`;
-    if (!day) html += `<div>Графік ще не опубліковано</div>`;
+    if (!snapshot?.fetchedAt) html += `<div>Немає даних</div>`; // not the same as "not published"
+    else if (!day) html += `<div>Графік ще не опубліковано</div>`;
     else if (!Object.keys(day.queues).length) html += `<div>Не вдалося розібрати графік — перевірте на сайті</div>`;
     else if (!ranges.length) html += `<div class="chips"><span class="chip none">Без відключень</span></div>`;
     else html += `<div class="chips">${ranges.map((r) => `<span class="chip">${hhmm(r.start)}–${hhmm(r.end)}</span>`).join("")}</div>`;
@@ -354,11 +357,12 @@ function select(a, q) {
 async function load() {
   if (!snapshot) $("status").classList.add("busy");
   try {
-    const res = await fetch("schedule.json?t=" + Date.now(), { cache: "no-store" });
+    const res = await fetch(DATA_URL, { cache: "no-store", signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error("HTTP " + res.status);
     snapshot = await res.json();
   } catch (e) {
-    if (!snapshot) snapshot = { fetchedAt: 0, days: [], lastError: String(e) };
+    // Keep what's on screen, but say right away that it may be old.
+    snapshot = { fetchedAt: 0, days: [], ...snapshot, lastError: String(e) };
   } finally {
     $("status").classList.remove("busy");
     render();
@@ -372,7 +376,7 @@ window.addEventListener("hashchange", () => {
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 setInterval(render, 30_000);       // the status moves with the clock
-setInterval(load, 5 * 60_000);     // new data lands every 15 min
+setInterval(() => { if (!document.hidden) load(); }, 60_000); // new data while the page stays open
 render();
 load();
 </script>

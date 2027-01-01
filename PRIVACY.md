@@ -9,8 +9,8 @@ Cherkasyoblenergo.
 use location, contacts or any other personal information.
 
 **Network access.** The app downloads public schedule pages directly from `www.cherkasyoblenergo.com`. If that
-site can't be reached, it downloads a public copy of the same schedule from this project's web page on GitHub Pages
-(`palamarchukoleksii.github.io`). Like any web request, these show your IP address to the site contacted. The app
+site can't be reached, it downloads a public copy of the same schedule from this project's own server on Cloudflare
+(`blackout-schedule.oleksiypalamarchuck.workers.dev`). Like any web request, these show your IP address to the site contacted. The app
 sends nothing else, and your queue is never part of a request.
 
 **Stored on your device.** The last downloaded schedule and the settings you chose, such as your queue (черга), stay in

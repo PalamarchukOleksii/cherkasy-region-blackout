@@ -1,12 +1,11 @@
 name: Pages
 
-# Publishes the web version: the static page in web/site plus a schedule.json fetched with the
-# same parser the app uses. The Cloudflare Worker in worker/ starts it every 15 minutes
-# (workflow_dispatch) so the page stays current; GitHub's own cron ran hours late.
+# Publishes the static page in web/site. Its data comes live from the Cloudflare Worker in worker/,
+# which is deployed separately with `npx wrangler deploy`.
 on:
   push:
     branches: [main]
-    paths: ["web/**", "core/**", ".github/workflows/pages.yml"]
+    paths: ["web/site/**", "worker/**", "core/src/test/resources/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,23 +26,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
+      - uses: actions/configure-pages@v5
 
-      - uses: gradle/actions/setup-gradle@v4
-
-      - id: pages
-        uses: actions/configure-pages@v5
-
-      # The previous schedule.json keeps outages that already happened when the site drops old posts.
-      - name: Build site
-        run: ./gradlew :web:site -PpreviousUrl="${{ steps.pages.outputs.base_url }}/schedule.json"
+      - name: Test the Worker's parser
+        run: npm test
+        working-directory: worker
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: web/build/site
+          path: web/site
 
   deploy:
     needs: build

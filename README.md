@@ -26,14 +26,18 @@ No Android, or don't want to install anything? The same schedule is on the web:
 **https://palamarchukoleksii.github.io/cherkasy-region-blackout/**. Pick your queue and bookmark the page;
 the queue is kept in the link (e.g. `#q=3.2`, or `#a=uman&q=3.2` for Uman district's temporary schedule).
 
-[.github/workflows/pages.yml](.github/workflows/pages.yml) rebuilds it, started every 15 minutes by the Cloudflare
-Worker in [worker/](worker/) (it needs a `GITHUB_TOKEN` secret with Actions read and write): `:web` fetches the
-schedule with the same `:core` code as the app and publishes `schedule.json` next to the static page in
-[web/site/](web/site/). One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
+The page reads the schedule live through a small Cloudflare Worker in [worker/](worker/), because browsers can't read
+the Cherkasyoblenergo site directly. Nothing runs on a timer: each visit gets data at most about 30 seconds old, and
+if the site is down, the last good schedule with a warning. The Worker's parser is a JavaScript port of `:core`; both
+are tested against the same saved pages and the same expected results (`golden.json`).
 
 ```sh
-./gradlew :web:site   # → web/build/site; preview with: python3 -m http.server -d web/build/site
+cd worker && npm test             # parser tests
+cd worker && npx wrangler deploy  # deploy; the first time, it also creates the storage
 ```
+
+[.github/workflows/pages.yml](.github/workflows/pages.yml) publishes the page in [web/site/](web/site/) when it
+changes. One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
 
 ## Install
 

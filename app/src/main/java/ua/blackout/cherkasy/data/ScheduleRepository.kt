@@ -20,8 +20,8 @@ object ScheduleRepository {
     @Volatile private var loaded = false
     private val refreshing = Mutex()
 
-    /** The web version's data, rebuilt every 15 minutes by the same fetcher. */
-    private const val PUBLISHED_URL = "https://palamarchukoleksii.github.io/cherkasy-region-blackout/schedule.json"
+    /** The web version's data: the same schedule, read from the site by the Worker in worker/. */
+    private const val PUBLISHED_URL = "https://blackout-schedule.oleksiypalamarchuck.workers.dev/schedule.json"
     private const val USER_AGENT = "blackout-widget/1.0"
 
     // Atomic: the process can be killed mid-write, and a torn file would lose the schedule.

@@ -15,8 +15,8 @@ import java.time.Instant
 import java.time.LocalDate
 
 /**
- * Downloads today's and tomorrow's schedules from cherkasyoblenergo.com. Shared by the Android app
- * and the GitHub Pages generator, so both show exactly the same data.
+ * Downloads today's and tomorrow's schedules from cherkasyoblenergo.com. The web version uses a
+ * JavaScript port, worker/schedule.js: change them together (GoldenTest checks that they agree).
  */
 object ScheduleFetcher {
     /**
@@ -118,7 +118,7 @@ object ScheduleFetcher {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    /** A snapshot already built and published by the web version (see :web). */
+    /** A snapshot already built by the web version's Worker (see worker/). */
     suspend fun fetchPublished(url: String, userAgent: String): Snapshot =
         withContext(Dispatchers.IO) { json.decodeFromString<Snapshot>(getText(url, userAgent)) }
 

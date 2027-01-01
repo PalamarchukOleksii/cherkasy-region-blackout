@@ -1,0 +1,1467 @@
+{
+    "lists": [
+        {
+            "file": "list-2026-10-18.html",
+            "today": "2026-10-18",
+            "posts": [
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-1?lang=uk"
+                },
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya?lang=uk"
+                },
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya-2?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya-1?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya-1?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya?lang=uk"
+                }
+            ],
+            "uman": []
+        },
+        {
+            "file": "versions-2026-10-18/list.html",
+            "today": "2026-10-18",
+            "posts": [
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-2?lang=uk"
+                },
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-1?lang=uk"
+                },
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya?lang=uk"
+                },
+                {
+                    "date": "2026-10-18",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya-2?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya-1?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya-1?lang=uk"
+                },
+                {
+                    "date": "2026-10-17",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-17-zhovtnya?lang=uk"
+                }
+            ],
+            "uman": []
+        },
+        {
+            "file": "list-2026-11-17.html",
+            "today": "2026-11-17",
+            "posts": [
+                {
+                    "date": "2026-11-17",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-17-lystopada?lang=uk"
+                },
+                {
+                    "date": "2026-11-16",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-16-lystopada?lang=uk"
+                },
+                {
+                    "date": "2026-11-15",
+                    "path": "/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-15-lystopada?lang=uk"
+                },
+                {
+                    "date": "2026-11-15",
+                    "path": "/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-15-lystopada?lang=uk"
+                }
+            ],
+            "uman": [
+                "/media/tymchasovi-hrafiky-vidklyuchen-v-umanskomu-rayoni?lang=uk"
+            ]
+        }
+    ],
+    "posts": [
+        {
+            "file": "versions-2026-10-18/hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya.html",
+            "slugDate": "2026-10-18",
+            "region": {
+                "date": "2026-10-18",
+                "title": "Графік погодинних відключень (ГПВ) на 18 жовтня",
+                "sourceUrl": "versions-2026-10-18/hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ]
+                },
+                "publishedAt": "2026-10-17T14:43:54"
+            },
+            "uman": null
+        },
+        {
+            "file": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya.html",
+            "slugDate": "2026-10-18",
+            "region": {
+                "date": "2026-10-18",
+                "title": "Оновлено графік погодинних відключень (ГПВ) на 18 жовтня",
+                "sourceUrl": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ]
+                },
+                "publishedAt": "2026-10-17T20:36:22"
+            },
+            "uman": null
+        },
+        {
+            "file": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-1.html",
+            "slugDate": "2026-10-18",
+            "region": {
+                "date": "2026-10-18",
+                "title": "Оновлено графік погодинних відключень (ГПВ) на 18 жовтня",
+                "sourceUrl": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-1.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 630,
+                            "end": 720
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ]
+                },
+                "publishedAt": "2026-10-18T10:09:19"
+            },
+            "uman": null
+        },
+        {
+            "file": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-2.html",
+            "slugDate": "2026-10-18",
+            "region": {
+                "date": "2026-10-18",
+                "title": "Оновлено графік погодинних відключень (ГПВ) на 18 жовтня",
+                "sourceUrl": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-2.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 630,
+                            "end": 720
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ]
+                },
+                "publishedAt": "2026-10-18T10:30:36"
+            },
+            "uman": null
+        },
+        {
+            "file": "versions-2026-10-18/mislabelled-19-as-18-zhovtnya-4.html",
+            "slugDate": "2026-10-18",
+            "region": {
+                "date": "2026-10-19",
+                "title": "Графік погодинних відключень (ГПВ) на 19 жовтня",
+                "sourceUrl": "versions-2026-10-18/mislabelled-19-as-18-zhovtnya-4.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ]
+                },
+                "publishedAt": "2026-10-18T14:53:26"
+            },
+            "uman": null
+        },
+        {
+            "file": "post-2026-10-18.html",
+            "slugDate": "2026-10-18",
+            "region": {
+                "date": "2026-10-18",
+                "title": "Оновлено графік погодинних відключень (ГПВ) на 18 жовтня",
+                "sourceUrl": "post-2026-10-18.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 960,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 630,
+                            "end": 720
+                        },
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 840,
+                            "end": 960
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 720,
+                            "end": 840
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 600,
+                            "end": 720
+                        },
+                        {
+                            "start": 960,
+                            "end": 1080
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1320,
+                            "end": 1440
+                        }
+                    ]
+                },
+                "publishedAt": "2026-10-18T10:09:19"
+            },
+            "uman": null
+        },
+        {
+            "file": "post-2026-11-24-with-uman.html",
+            "slugDate": "2026-11-24",
+            "region": {
+                "date": "2026-11-24",
+                "title": "Графік погодинних відключень (ГПВ) на 24 листопада",
+                "sourceUrl": "post-2026-11-24-with-uman.html",
+                "queues": {
+                    "1.1": [
+                        {
+                            "start": 600,
+                            "end": 780
+                        },
+                        {
+                            "start": 960,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1380,
+                            "end": 1440
+                        }
+                    ],
+                    "1.2": [
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 660,
+                            "end": 840
+                        },
+                        {
+                            "start": 1020,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1380,
+                            "end": 1440
+                        }
+                    ],
+                    "2.1": [
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 660,
+                            "end": 840
+                        },
+                        {
+                            "start": 960,
+                            "end": 1140
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 720,
+                            "end": 900
+                        },
+                        {
+                            "start": 1020,
+                            "end": 1200
+                        },
+                        {
+                            "start": 1380,
+                            "end": 1440
+                        }
+                    ],
+                    "3.1": [
+                        {
+                            "start": 120,
+                            "end": 240
+                        },
+                        {
+                            "start": 480,
+                            "end": 600
+                        },
+                        {
+                            "start": 720,
+                            "end": 900
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1200
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 480,
+                            "end": 660
+                        },
+                        {
+                            "start": 780,
+                            "end": 960
+                        },
+                        {
+                            "start": 1140,
+                            "end": 1260
+                        }
+                    ],
+                    "4.1": [
+                        {
+                            "start": 0,
+                            "end": 120
+                        },
+                        {
+                            "start": 360,
+                            "end": 480
+                        },
+                        {
+                            "start": 780,
+                            "end": 960
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1260
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 480,
+                            "end": 660
+                        },
+                        {
+                            "start": 780,
+                            "end": 1020
+                        },
+                        {
+                            "start": 1140,
+                            "end": 1260
+                        }
+                    ],
+                    "5.1": [
+                        {
+                            "start": 480,
+                            "end": 660
+                        },
+                        {
+                            "start": 840,
+                            "end": 1020
+                        },
+                        {
+                            "start": 1260,
+                            "end": 1380
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 240,
+                            "end": 360
+                        },
+                        {
+                            "start": 660,
+                            "end": 780
+                        },
+                        {
+                            "start": 900,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1260,
+                            "end": 1380
+                        }
+                    ],
+                    "6.1": [
+                        {
+                            "start": 480,
+                            "end": 660
+                        },
+                        {
+                            "start": 840,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1200,
+                            "end": 1320
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 660,
+                            "end": 780
+                        },
+                        {
+                            "start": 900,
+                            "end": 1140
+                        },
+                        {
+                            "start": 1260,
+                            "end": 1380
+                        }
+                    ]
+                },
+                "publishedAt": "2026-11-23T16:48:42"
+            },
+            "uman": {
+                "date": "2026-11-24",
+                "title": "Графік погодинних відключень (ГПВ) на 24 листопада",
+                "sourceUrl": "post-2026-11-24-with-uman.html",
+                "queues": {
+                    "1.2": [
+                        {
+                            "start": 0,
+                            "end": 180
+                        },
+                        {
+                            "start": 360,
+                            "end": 540
+                        },
+                        {
+                            "start": 720,
+                            "end": 900
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1260
+                        }
+                    ],
+                    "2.2": [
+                        {
+                            "start": 0,
+                            "end": 180
+                        },
+                        {
+                            "start": 360,
+                            "end": 540
+                        },
+                        {
+                            "start": 720,
+                            "end": 900
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1260
+                        }
+                    ],
+                    "3.2": [
+                        {
+                            "start": 0,
+                            "end": 180
+                        },
+                        {
+                            "start": 360,
+                            "end": 540
+                        },
+                        {
+                            "start": 720,
+                            "end": 900
+                        },
+                        {
+                            "start": 1080,
+                            "end": 1260
+                        }
+                    ],
+                    "4.2": [
+                        {
+                            "start": 180,
+                            "end": 360
+                        },
+                        {
+                            "start": 540,
+                            "end": 720
+                        },
+                        {
+                            "start": 900,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1260,
+                            "end": 1440
+                        }
+                    ],
+                    "5.2": [
+                        {
+                            "start": 180,
+                            "end": 360
+                        },
+                        {
+                            "start": 540,
+                            "end": 720
+                        },
+                        {
+                            "start": 900,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1260,
+                            "end": 1440
+                        }
+                    ],
+                    "6.2": [
+                        {
+                            "start": 180,
+                            "end": 360
+                        },
+                        {
+                            "start": 540,
+                            "end": 720
+                        },
+                        {
+                            "start": 900,
+                            "end": 1080
+                        },
+                        {
+                            "start": 1260,
+                            "end": 1440
+                        }
+                    ]
+                },
+                "publishedAt": "2026-11-23T16:48:42"
+            }
+        }
+    ],
+    "temporary": {
+        "date": "2026-11-17",
+        "title": "Тимчасові графіки відключень в Уманському районі",
+        "sourceUrl": "uman-temporary-2026-11-17.html",
+        "queues": {
+            "1.2": [
+                {
+                    "start": 360,
+                    "end": 540
+                },
+                {
+                    "start": 720,
+                    "end": 900
+                },
+                {
+                    "start": 1080,
+                    "end": 1260
+                }
+            ],
+            "2.2": [
+                {
+                    "start": 360,
+                    "end": 540
+                },
+                {
+                    "start": 720,
+                    "end": 900
+                },
+                {
+                    "start": 1080,
+                    "end": 1260
+                }
+            ],
+            "3.2": [
+                {
+                    "start": 360,
+                    "end": 540
+                },
+                {
+                    "start": 720,
+                    "end": 900
+                },
+                {
+                    "start": 1080,
+                    "end": 1260
+                }
+            ],
+            "4.2": [
+                {
+                    "start": 540,
+                    "end": 720
+                },
+                {
+                    "start": 900,
+                    "end": 1080
+                },
+                {
+                    "start": 1260,
+                    "end": 1440
+                }
+            ],
+            "5.2": [
+                {
+                    "start": 540,
+                    "end": 720
+                },
+                {
+                    "start": 900,
+                    "end": 1080
+                },
+                {
+                    "start": 1260,
+                    "end": 1440
+                }
+            ],
+            "6.2": [
+                {
+                    "start": 540,
+                    "end": 720
+                },
+                {
+                    "start": 900,
+                    "end": 1080
+                },
+                {
+                    "start": 1260,
+                    "end": 1440
+                }
+            ]
+        },
+        "publishedAt": "2026-11-17T08:34:17"
+    },
+    "combined": {
+        "date": "2026-10-18",
+        "title": "Оновлено графік погодинних відключень (ГПВ) на 18 жовтня",
+        "sourceUrl": "versions-2026-10-18/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-18-zhovtnya-2.html",
+        "queues": {
+            "1.1": [
+                {
+                    "start": 600,
+                    "end": 720
+                },
+                {
+                    "start": 960,
+                    "end": 1080
+                }
+            ],
+            "1.2": [
+                {
+                    "start": 960,
+                    "end": 1080
+                },
+                {
+                    "start": 1320,
+                    "end": 1440
+                }
+            ],
+            "2.1": [
+                {
+                    "start": 630,
+                    "end": 720
+                },
+                {
+                    "start": 840,
+                    "end": 960
+                },
+                {
+                    "start": 1200,
+                    "end": 1320
+                }
+            ],
+            "2.2": [
+                {
+                    "start": 840,
+                    "end": 960
+                },
+                {
+                    "start": 1080,
+                    "end": 1200
+                }
+            ],
+            "3.1": [
+                {
+                    "start": 720,
+                    "end": 840
+                },
+                {
+                    "start": 960,
+                    "end": 1080
+                }
+            ],
+            "3.2": [
+                {
+                    "start": 720,
+                    "end": 840
+                },
+                {
+                    "start": 1200,
+                    "end": 1320
+                }
+            ],
+            "4.1": [
+                {
+                    "start": 600,
+                    "end": 720
+                },
+                {
+                    "start": 840,
+                    "end": 960
+                },
+                {
+                    "start": 1200,
+                    "end": 1320
+                }
+            ],
+            "4.2": [
+                {
+                    "start": 600,
+                    "end": 720
+                },
+                {
+                    "start": 1200,
+                    "end": 1320
+                }
+            ],
+            "5.1": [
+                {
+                    "start": 480,
+                    "end": 600
+                },
+                {
+                    "start": 720,
+                    "end": 840
+                },
+                {
+                    "start": 1080,
+                    "end": 1200
+                }
+            ],
+            "5.2": [
+                {
+                    "start": 480,
+                    "end": 600
+                },
+                {
+                    "start": 720,
+                    "end": 840
+                },
+                {
+                    "start": 1080,
+                    "end": 1200
+                }
+            ],
+            "6.1": [
+                {
+                    "start": 600,
+                    "end": 720
+                },
+                {
+                    "start": 960,
+                    "end": 1080
+                }
+            ],
+            "6.2": [
+                {
+                    "start": 840,
+                    "end": 960
+                },
+                {
+                    "start": 1080,
+                    "end": 1200
+                },
+                {
+                    "start": 1320,
+                    "end": 1440
+                }
+            ]
+        },
+        "publishedAt": "2026-10-18T10:30:36"
+    }
+}
